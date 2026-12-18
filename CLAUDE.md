@@ -31,8 +31,8 @@ make build
 ```
 
 **Services:**
-- `litellm` - LiteLLM proxy on port 4000 (built from `Dockerfile.litellm`)
-- `websearch-proxy` - Web search proxy on port 4001 (built from `Dockerfile.websearch`)
+- `litellm` - LiteLLM proxy on port 4000, published on 127.0.0.1 only (built from `Dockerfile.litellm`). Remote clients use Caddy on 4443.
+- `websearch-proxy` - Web search proxy on port 4001, published on 127.0.0.1 only (built from `Dockerfile.websearch`)
 
 **Note:** Uses external Redis on `localhost:6379` (not containerized) via `host.docker.internal`.
 
@@ -72,7 +72,7 @@ The project uses a virtual environment at `litellm-env/` with Python 3.12. Alway
 - Official `ghcr.io/berriai/litellm:latest` only provides arm64 images
 - We're on amd64 (x86_64), so we build custom images from source
 - `Dockerfile.litellm` installs `litellm[proxy]` from PyPI, pinned to an exact version (never float it: 1.107.0 was a supply-chain compromise)
-- Current LiteLLM version: **1.108.11**
+- Current LiteLLM version: **1.108.33**
 
 ## Architecture
 
